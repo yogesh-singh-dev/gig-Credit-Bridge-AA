@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from pypdf import PdfReader
 
 from app.main import app
-from app.core.config import settings
+from app.core.config import settings, Settings
 from app.services.pdf_service import generate_report_pdf, _ensure_snapshot
 from app.services.lender_portal_service import get_lender_report_detail
 from tests.conftest import TestingSessionLocal
@@ -60,3 +60,12 @@ def test_mock_digilocker_404_outside_development(env, monkeypatch):
                  "/api/v1/auth/demo-users"):
         r = client.get(path) if path.endswith(("session","demo-users")) else client.post(path, json={"role": "LENDER", "name": "T", "masked_aadhaar": "XXXXXXXX0000"})
         assert r.status_code == 404, f"{path} env={env!r} -> {r.status_code}"
+
+
+def test_app_env_unset_defaults_production_mock_404(monkeypatch):
+    monkeypatch.delenv("APP_ENV", raising=False)
+    fresh = Settings(_env_file=None, SECRET_KEY="test-secret", JWT_SECRET_KEY="test-jwt")
+    assert fresh.APP_ENV == "production"
+    monkeypatch.setattr(settings, "APP_ENV", fresh.APP_ENV)
+    assert client.get("/api/v1/auth/digilocker/session").status_code == 404
+    assert client.post("/api/v1/auth/demo-login", json={"role": "LENDER"}).status_code == 404
