@@ -1,0 +1,271 @@
+{
+  "generated_at_utc": "2026-12-31T08:27:32+00:00",
+  "synthetic_data": true,
+  "data_file": "synthetic_msme.csv",
+  "seed": 42,
+  "split": {
+    "test_size": 0.25,
+    "stratified": true,
+    "n_train": 3750,
+    "n_test": 1250,
+    "default_rate_train": 0.2747,
+    "default_rate_test": 0.2744
+  },
+  "models": {
+    "dummy_baseline": {
+      "model": "dummy_baseline",
+      "threshold": 0.5,
+      "roc_auc": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier_score": 0.2744,
+      "log_loss": 9.8904,
+      "confusion_matrix": {
+        "labels": [
+          "non_default",
+          "default"
+        ],
+        "matrix": [
+          [
+            907,
+            0
+          ],
+          [
+            343,
+            0
+          ]
+        ],
+        "tn": 907,
+        "fp": 0,
+        "fn": 343,
+        "tp": 0
+      },
+      "calibration_deciles": [
+        {
+          "bin": "all (constant probability)",
+          "n": 1250,
+          "mean_predicted": 0.0,
+          "observed_default_rate": 0.2744
+        }
+      ]
+    },
+    "logistic": {
+      "model": "logistic",
+      "threshold": 0.5,
+      "roc_auc": 0.8169,
+      "precision": 0.682,
+      "recall": 0.4315,
+      "f1": 0.5286,
+      "brier_score": 0.1464,
+      "log_loss": 0.4486,
+      "confusion_matrix": {
+        "labels": [
+          "non_default",
+          "default"
+        ],
+        "matrix": [
+          [
+            838,
+            69
+          ],
+          [
+            195,
+            148
+          ]
+        ],
+        "tn": 838,
+        "fp": 69,
+        "fn": 195,
+        "tp": 148
+      },
+      "calibration_deciles": [
+        {
+          "bin": "(-0.0005, 0.0416]",
+          "n": 125,
+          "mean_predicted": 0.0242,
+          "observed_default_rate": 0.016
+        },
+        {
+          "bin": "(0.0416, 0.0764]",
+          "n": 125,
+          "mean_predicted": 0.0585,
+          "observed_default_rate": 0.032
+        },
+        {
+          "bin": "(0.0764, 0.1200]",
+          "n": 125,
+          "mean_predicted": 0.0963,
+          "observed_default_rate": 0.104
+        },
+        {
+          "bin": "(0.1200, 0.1650]",
+          "n": 125,
+          "mean_predicted": 0.1416,
+          "observed_default_rate": 0.104
+        },
+        {
+          "bin": "(0.1650, 0.2160]",
+          "n": 125,
+          "mean_predicted": 0.191,
+          "observed_default_rate": 0.216
+        },
+        {
+          "bin": "(0.2160, 0.2840]",
+          "n": 125,
+          "mean_predicted": 0.2469,
+          "observed_default_rate": 0.312
+        },
+        {
+          "bin": "(0.2840, 0.3640]",
+          "n": 125,
+          "mean_predicted": 0.3233,
+          "observed_default_rate": 0.232
+        },
+        {
+          "bin": "(0.3640, 0.4630]",
+          "n": 125,
+          "mean_predicted": 0.4069,
+          "observed_default_rate": 0.392
+        },
+        {
+          "bin": "(0.4630, 0.6340]",
+          "n": 125,
+          "mean_predicted": 0.5427,
+          "observed_default_rate": 0.56
+        },
+        {
+          "bin": "(0.6340, 0.9530]",
+          "n": 125,
+          "mean_predicted": 0.765,
+          "observed_default_rate": 0.776
+        }
+      ]
+    },
+    "hist_gbm": {
+      "model": "hist_gbm",
+      "threshold": 0.5,
+      "roc_auc": 0.7875,
+      "precision": 0.6058,
+      "recall": 0.4257,
+      "f1": 0.5,
+      "brier_score": 0.1621,
+      "log_loss": 0.4984,
+      "confusion_matrix": {
+        "labels": [
+          "non_default",
+          "default"
+        ],
+        "matrix": [
+          [
+            812,
+            95
+          ],
+          [
+            197,
+            146
+          ]
+        ],
+        "tn": 812,
+        "fp": 95,
+        "fn": 197,
+        "tp": 146
+      },
+      "calibration_deciles": [
+        {
+          "bin": "(-0.0009, 0.0121]",
+          "n": 125,
+          "mean_predicted": 0.0055,
+          "observed_default_rate": 0.008
+        },
+        {
+          "bin": "(0.0121, 0.0316]",
+          "n": 125,
+          "mean_predicted": 0.0215,
+          "observed_default_rate": 0.096
+        },
+        {
+          "bin": "(0.0316, 0.0585]",
+          "n": 125,
+          "mean_predicted": 0.0428,
+          "observed_default_rate": 0.08
+        },
+        {
+          "bin": "(0.0585, 0.0975]",
+          "n": 125,
+          "mean_predicted": 0.0786,
+          "observed_default_rate": 0.136
+        },
+        {
+          "bin": "(0.0975, 0.1550]",
+          "n": 125,
+          "mean_predicted": 0.1224,
+          "observed_default_rate": 0.216
+        },
+        {
+          "bin": "(0.1550, 0.2300]",
+          "n": 125,
+          "mean_predicted": 0.1912,
+          "observed_default_rate": 0.296
+        },
+        {
+          "bin": "(0.2300, 0.3340]",
+          "n": 125,
+          "mean_predicted": 0.2835,
+          "observed_default_rate": 0.304
+        },
+        {
+          "bin": "(0.3340, 0.4890]",
+          "n": 125,
+          "mean_predicted": 0.4123,
+          "observed_default_rate": 0.392
+        },
+        {
+          "bin": "(0.4890, 0.7030]",
+          "n": 125,
+          "mean_predicted": 0.5893,
+          "observed_default_rate": 0.52
+        },
+        {
+          "bin": "(0.7030, 0.9870]",
+          "n": 125,
+          "mean_predicted": 0.8316,
+          "observed_default_rate": 0.696
+        }
+      ]
+    }
+  },
+  "logistic_coefficients_scaled_features": {
+    "monthly_income_inr": -0.5609,
+    "income_volatility_pct": 0.5257,
+    "months_active": -0.1681,
+    "income_sources_count": -0.0356,
+    "avg_balance_inr": -0.0393,
+    "existing_emi_ratio": 0.6506,
+    "repayment_history_score": -0.7669,
+    "business_age_months": -0.2357,
+    "transaction_count_monthly": 0.1026,
+    "savings_ratio": -0.2936
+  },
+  "logistic_intercept": -1.334,
+  "hist_gbm_permutation_importance_auc_drop": {
+    "repayment_history_score": 0.109,
+    "existing_emi_ratio": 0.079,
+    "income_volatility_pct": 0.0402,
+    "monthly_income_inr": 0.0364,
+    "business_age_months": 0.0095,
+    "months_active": 0.007,
+    "savings_ratio": 0.0056,
+    "avg_balance_inr": 0.0052,
+    "transaction_count_monthly": 0.0032,
+    "income_sources_count": 0.0026
+  },
+  "best_model_by_test_auc": "logistic",
+  "notes": [
+    "All metrics are on SYNTHETIC data; they are NOT real-world accuracy.",
+    "dummy_baseline predicts the majority class (no signal by design).",
+    "hist_gbm importances are permutation AUC-drops on the test set (HistGradientBoostingClassifier has no native feature_importances_).",
+    "calibration_deciles: mean predicted probability vs observed default rate per predicted-probability decile on the held-out test set.",
+    "No protected-attribute features (caste/religion/gender) exist in the data; proxy-fairness on real data is UNMEASURED (see MODEL_CARD.md)."
+  ]
+}
