@@ -120,3 +120,7 @@ CredBridge provides deterministic analytical evidence for lender decision suppor
 - Consent, auditability, and refusal paths are product requirements.
 - No live-provider claim without integration proof.
 - Every public claim should map to code, tests, or a dated verification note.
+
+## Synthetic model pipeline
+
+`credbridge/model/` contains a reproducible synthetic credit-risk demo pipeline: data generation, training code, metrics, and model card. Logistic Regression reached AUC 0.8169 on synthetic held-out data. This is not real-world accuracy and must not be used for real credit decisions.
