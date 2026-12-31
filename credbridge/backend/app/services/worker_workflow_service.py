@@ -746,21 +746,21 @@ def public_verify_report(db: Session, report_id: str, submitted_hash: Optional[s
 
 def get_financial_recommendations(db: Session, worker: WorkerProfile) -> List[Dict[str, Any]]:
     latest_report = db.query(IncomeReport).filter(IncomeReport.worker_id == worker.id).order_by(desc(IncomeReport.generated_at)).first()
-    avg_income = latest_report.verified_average_monthly_gig_income if latest_report else 35000.0
+    avg_income = latest_report.verified_average_monthly_gig_income if latest_report else None  # no report = no invented income
 
     return [
         {
             "id": "rec-personal-microloan",
             "title": "Personal Micro-Loan Support",
             "category": "Credit Assessment Support",
-            "indicative_range": f"₹{int(avg_income * 1.5):,} – ₹{int(avg_income * 3.5):,}",
+            "indicative_range": (f"₹{int(avg_income * 1.5):,} – ₹{int(avg_income * 3.5):,}" if avg_income else "SAMPLE — generate a verified report first"),
             "fit_reasons": [
                 "Consistent gig income history detected across 6 months",
                 "Low cashflow volatility within recommended benchmarks",
                 "Multiple active income sources (diversity factor satisfied)"
             ],
             "disclaimer": "This is not a loan approval or guarantee. CredBridge is not a lender. Final eligibility and approval terms are strictly determined by the lender.",
-            "eligible_for_exploration": True
+            "eligible_for_exploration": bool(avg_income)
         },
         {
             "id": "rec-fuel-equipment",

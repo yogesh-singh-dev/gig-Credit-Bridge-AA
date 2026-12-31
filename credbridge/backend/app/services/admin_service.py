@@ -19,8 +19,14 @@ def get_demo_passwords() -> tuple[str, str]:
     """
     if settings.APP_ENV != "development":
         raise RuntimeError("Demo passwords are only available when APP_ENV == 'development'.")
-    admin_pwd = os.getenv("DEMO_ADMIN_PASSWORD", "CredBridge!Admin2026#Dev")
-    user_pwd = os.getenv("DEMO_USER_PASSWORD", "CredBridge!Demo2026#Dev")
+    admin_pwd = os.getenv("DEMO_ADMIN_PASSWORD")
+    user_pwd = os.getenv("DEMO_USER_PASSWORD")
+    missing = [n for n, v in (("DEMO_ADMIN_PASSWORD", admin_pwd), ("DEMO_USER_PASSWORD", user_pwd)) if not v]
+    if missing:
+        raise RuntimeError(
+            "Missing required demo env var(s): " + ", ".join(missing)
+            + ". Set them in the environment; no hardcoded defaults exist."
+        )
     return admin_pwd, user_pwd
 
 

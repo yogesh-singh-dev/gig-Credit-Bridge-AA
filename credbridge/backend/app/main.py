@@ -34,8 +34,9 @@ async def lifespan(app: FastAPI):
                 seed_demo_accounts(db)
             finally:
                 db.close()
-        except Exception as e:
-            logger.warning(f"Database auto-creation/seeding error: {e}")
+        except Exception:
+            logger.exception("Database auto-creation/seeding failed; failing fast instead of starting half-seeded")
+            raise
 
     logger.info(f"Starting {settings.APP_NAME} in environment: {settings.APP_ENV}")
     yield

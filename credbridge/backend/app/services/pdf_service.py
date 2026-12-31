@@ -48,7 +48,7 @@ class NumberedCanvas(canvas.Canvas):
         super().__init__(*args, **kwargs)
         self._saved_page_states = []
         self.report_id = "CBR-2026"
-        self.is_demo = False
+        self.is_demo = True  # fail closed: watermark unless explicitly non-demo
 
     def showPage(self):
         self._saved_page_states.append(dict(self.__dict__))
@@ -152,7 +152,7 @@ def _ensure_snapshot(data: Union[FinalReportSnapshot, Dict[str, Any]]) -> FinalR
         signature_algorithm=str(data.get("signature_algorithm", "Ed25519")),
         key_version=str(data.get("key_version", "v1")),
         status=str(data.get("status") or data.get("report_status") or "ACTIVE"),
-        is_demo=bool(data.get("is_demo", False))
+        is_demo=bool(data.get("is_demo", True))  # missing flag = watermark (fail closed)
     )
 
 

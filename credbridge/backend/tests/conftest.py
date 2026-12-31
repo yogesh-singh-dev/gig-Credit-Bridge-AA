@@ -6,6 +6,8 @@ os.environ.setdefault("APP_ENV", "development")
 os.environ.setdefault("DATABASE_URL", "sqlite:///./test_credbridge.db")
 os.environ.setdefault("SECRET_KEY", secrets.token_hex(32))
 os.environ.setdefault("JWT_SECRET_KEY", secrets.token_hex(32))
+os.environ.setdefault("DEMO_ADMIN_PASSWORD", secrets.token_hex(16))
+os.environ.setdefault("DEMO_USER_PASSWORD", secrets.token_hex(16))
 
 import pytest
 from sqlalchemy import create_engine

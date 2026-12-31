@@ -12,6 +12,7 @@ from app.models.lender_organization import LenderOrganization
 from app.models.income_report import IncomeReport
 from app.models.worker_profile import WorkerProfile
 from app.models.report_verification import ReportVerification
+from app.models.report_share import ReportShare
 from app.services.crypto_service import (
     canonicalize_report_data,
     compute_canonical_hash,
@@ -35,6 +36,29 @@ def _find_report(db: Session, identifier: str) -> Optional[IncomeReport]:
             IncomeReport.id == clean_id
         )
     ).first()
+
+
+def _consented_report_ids(db, lender_profile):
+    """Report ids with ACTIVE, unexpired worker consent share to this lender org."""
+    now = datetime.now(timezone.utc)
+    names = {n for n in [getattr(lender_profile, "organization_name", None)] if n}
+    ids = {i for i in [getattr(lender_profile, "organization_id", None), getattr(lender_profile, "id", None)] if i}
+    q = db.query(ReportShare).filter(ReportShare.status == "ACTIVE")
+    out = set()
+    for s in q.all():
+        exp = s.expires_at
+        if exp is not None:
+            if exp.tzinfo is None: exp = exp.replace(tzinfo=timezone.utc)
+            if exp < now: continue
+        if (s.recipient_name in names) or (getattr(s, "recipient_id", None) in ids):
+            out.add(s.report_id)
+    return out
+
+def _lender_can_access(db, lender_profile, report) -> bool:
+    # Demo/synthetic reports visible in demo; real reports need worker consent share.
+    if getattr(report, "is_demo", False):
+        return True
+    return report.id in _consented_report_ids(db, lender_profile)
 
 
 def verify_report(
@@ -304,6 +328,9 @@ def get_lender_reports(
     plus reports generated in the platform (with demo support).
     """
     query = db.query(IncomeReport)
+    # Consent filter: demo reports, or real reports shared with this lender org.
+    consented = _consented_report_ids(db, lender_profile)
+    query = query.filter(or_(IncomeReport.is_demo == True, IncomeReport.id.in_(consented) if consented else IncomeReport.id == "__none__"))
 
     if search:
         s = f"%{search.strip()}%"
@@ -376,6 +403,9 @@ def get_lender_report_detail(
             detail=f"Report '{report_id}' not found."
         )
 
+    if not _lender_can_access(db, lender_profile, report):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+            detail="No active worker consent share for this report to your organization.")
     # Log access audit
     log_audit_action(
         db=db,

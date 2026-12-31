@@ -1,5 +1,7 @@
 # 🧠 CredBridge System Architecture & Memory (Brain.md)
 
+> Last verified: 2026-12-31 (counts recounted from code).
+
 > **Core Purpose**: *"Turn gig income into trusted financial evidence."*  
 > CredBridge is an evidence verification monorepo platform that enables gig workers (Uber, Swiggy, Zomato, Urban Company, Blinkit, Zepto, etc.) to convert fragmented bank cashflow into standardized, tamper-evident **Verified Gig Income Reports**.
 
@@ -40,10 +42,10 @@ SSIT / CredBridge Monorepo
 │   ├── app/
 │   │   ├── api/v1/          # REST route handlers (/auth, /reports, /financial/accounts, etc.)
 │   │   ├── core/            # Security (JWT, bcrypt), logging, config
-│   │   ├── models/          # 13 SQLAlchemy ORM Models (User, WorkerProfile, IncomeReport, etc.)
+│   │   ├── models/          # 20 model modules + __init__ (verified 2026-12-31)
 │   │   ├── services/        # report_validator, pdf_service, worker_workflow_service, crypto_service
 │   │   └── scripts/         # Mock data seeding & synthetic generator
-│   └── tests/               # 29 Pytest tests (including PDF snapshot regression test)
+│   └── tests/               # 55 backend tests (83 total with intelligence, verified 2026-12-31)
 ├── frontend/                 # React 18 + Vite + TypeScript SPA (Port 5173)
 │   ├── src/
 │   │   ├── layouts/         # WorkerLayout, LenderLayout, AdminLayout, MainLayout
@@ -112,7 +114,7 @@ $$\text{Generate Report} \longrightarrow \text{Choose All Banks / Accounts} \lon
 
 ## 6. Automated Testing Standards
 
-- **Backend Pytest Suite**: 29 / 29 passing tests (100% success rate).
+- **Backend Pytest Suite**: 55 backend tests; 83 total (55 backend + 28 intelligence) verified passing 2026-12-31.
 - **PDF Regression Test**: `test_pdf_snapshot_regression.py` uses `pypdf.PdfReader` to extract and verify that:
   - Exact title `VERIFIED GIG INCOME REPORT` is present.
   - DB Total == Backend Total == PDF Total.

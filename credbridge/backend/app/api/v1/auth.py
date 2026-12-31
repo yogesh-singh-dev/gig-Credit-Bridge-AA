@@ -115,7 +115,10 @@ def get_demo_users():
 def get_digilocker_session():
     """
     Returns session initialization details for simulated DigiLocker DEMO MODE.
+    Disabled outside development: mock identity must never issue sessions in production.
     """
+    if settings.APP_ENV != "development":
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock DigiLocker is not available outside development mode.")
     return identity_service.initiate_digilocker_auth()
 
 @router.post("/digilocker", response_model=DigiLockerLoginResponse, summary="Authenticate Worker via DigiLocker")
@@ -125,7 +128,10 @@ def digilocker_login(req: DigiLockerLoginRequest, db: Session = Depends(get_db))
     Authenticates worker through DigiLocker identity verification (Demo Sandbox).
     If the worker exists, returns JWT token directly.
     If new user, provisions worker profile with verified Aadhaar metadata.
+    Mock/sandbox only: disabled outside development (fail closed, no unauthenticated token).
     """
+    if settings.APP_ENV != "development":
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock DigiLocker login is not available outside development mode.")
     auth_result = identity_service.authenticate_or_register_worker(
         db=db,
         name=req.name,

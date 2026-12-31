@@ -30,6 +30,7 @@ export const WorkerLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F5F6F8] text-[#18181B] font-sans flex flex-col antialiased">
+      <div style={{background:"#fef3c7",color:"#92400e",textAlign:"center",fontSize:12,fontWeight:700,padding:"4px 8px"}}>DEMO MODE — synthetic data, mock DigiLocker/Account Aggregator, no live loan offer</div>
       {/* Top Header Navigation Bar */}
       <header className="bg-white border-b border-[#E4E4E7] sticky top-0 z-50 shadow-2xs">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">

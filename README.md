@@ -2,7 +2,7 @@
 
 > *"Turn gig income into trusted financial evidence."*
 
-CredBridge is a production-grade financial evidence verification platform designed for gig economy workers (Uber, Swiggy, Zomato, Urban Company, Blinkit, Zepto, etc.). It converts fragmented digital platform payouts into standardized, mathematically reconciled **Verified Gig Income Reports**, deterministic cashflow analytics, and verifiable proof for institutional lender underwriting.
+CredBridge is a working-prototype financial evidence verification platform with simulated providers (live Account Aggregator integration pending) designed for gig economy workers (Uber, Swiggy, Zomato, Urban Company, Blinkit, Zepto, etc.). It converts fragmented digital platform payouts into standardized, mathematically reconciled **Verified Gig Income Reports**, deterministic cashflow analytics, and verifiable proof for institutional lender underwriting.
 
 ---
 
@@ -62,9 +62,9 @@ CredBridge strictly enforces deterministic financial calculations:
 | **Frontend** | React 18, Vite, TypeScript, Tailwind CSS | Modular SPA running on `http://localhost:5173` |
 | **Icons & UI** | Lucide React, Recharts | Plus Jakarta Sans typography, custom design system |
 | **Backend** | Python 3.11+, FastAPI, Uvicorn | High-performance async REST API on `http://localhost:8001` |
-| **ORM & DB** | SQLAlchemy 2.0, Pydantic v2, Alembic, SQLite / PostgreSQL | 19 model files (18 relational tables + enums) with Alembic baseline migration |
+| **ORM & DB** | SQLAlchemy 2.0, Pydantic v2, Alembic, SQLite / PostgreSQL | 20 model modules + __init__ (verified 2026-12-31) with Alembic baseline migration |
 | **PDF Engine** | ReportLab, `qrcode`, `cryptography` | Vector-precise PDF engine with TrueType font rendering & Ed25519 signing |
-| **Testing** | Pytest | 77 passing automated integration, intelligence, and regression tests |
+| **Testing** | Pytest | 83 passing automated (77 original + 1 copy-guard + 5 council guards added 2026-12-31) integration, intelligence, and regression tests |
 | **DevOps** | Docker, Docker Compose, Windows Batch Scripts | 1-click startup via `run.bat` |
 
 ---
@@ -79,7 +79,7 @@ SSIT / CredBridge Monorepo
 │   │   ├── app/
 │   │   │   ├── api/v1/       # REST route handlers (/auth, /reports, /financial/accounts, /admin, etc.)
 │   │   │   ├── core/         # Security (JWT, bcrypt), config, logging
-│   │   │   ├── models/       # 19 model files (18 relational ORM tables + enums)
+│   │   │   ├── models/       # 20 model modules + __init__ (verified 2026-12-31)
 │   │   │   ├── providers/    # Simulated DigiLocker & Mock AA providers (Demo Mode)
 │   │   │   ├── services/     # ReportValidator, PDFService, CryptoService (Ed25519), WorkerWorkflowService
 │   │   │   └── scripts/      # Mock data seeding & synthetic generator
@@ -173,7 +173,7 @@ $env:PYTHONPATH = ".;backend"
 .\backend\.venv\Scripts\python.exe -m pytest backend/tests intelligence/tests -v
 ```
 
-All 77 integration, intelligence, and regression tests pass (49 backend + 28 intelligence), verifying:
+All 83 integration (77 original + 1 copy-guard + 5 council guards), intelligence, and regression tests pass (55 backend incl. copy-guard/council guards + 28 intelligence), verifying:
 - PDF snapshot validation (`test_report_pdf_matches_snapshot`)
 - Mathematical reconciliation invariants
 - Authentication and role-based access control

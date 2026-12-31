@@ -33,6 +33,7 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#18181B] font-['Plus_Jakarta_Sans',sans-serif] flex flex-col antialiased">
+      <div style={{background:"#fef3c7",color:"#92400e",textAlign:"center",fontSize:12,fontWeight:700,padding:"4px 8px"}}>DEMO MODE — synthetic data, mock DigiLocker/Account Aggregator, no live loan offer</div>
       
       {/* TOP STICKY NAVIGATION HEADER */}
       <header className="bg-white border-b border-[#E4E4E7] sticky top-0 z-50 shadow-2xs">

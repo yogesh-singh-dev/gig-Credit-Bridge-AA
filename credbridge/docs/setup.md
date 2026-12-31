@@ -34,7 +34,7 @@ The frontend Vite server runs on `http://localhost:5173`.
 
 ## 2. Running Automated Tests
 
-### Backend Test Suite (29 Tests)
+### Backend + Intelligence Test Suite (83 Tests: 55 backend + 28 intelligence)
 ```bash
 cd backend
 $env:PYTHONPATH=".;../credbridge"

@@ -63,7 +63,6 @@ class IdentityService:
             filters = [
                 (User.name == verified_name),
                 (User.email == clean_email),
-                (User.email == "ravi.worker@example.com")
             ]
             if uid_mask:
                 filters.append(User.identity_provider_user_id == uid_mask)
