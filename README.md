@@ -43,7 +43,7 @@ The database record, frontend, and PDF use the same `FinalReportSnapshot`, valid
 | Backend | Python, FastAPI, SQLAlchemy, Pydantic |
 | Database | SQLite for local demo, PostgreSQL supported |
 | PDF | ReportLab, QR code, Ed25519 signing |
-| Tests | Pytest, 83 passing tests |
+| Tests | Pytest, 84 tests in suite |
 | DevOps | Docker Compose, Windows `run.bat` |
 
 ## Quick start
@@ -88,7 +88,7 @@ cd credbridge
 python -m pytest backend/tests intelligence/tests -v
 ```
 
-Current verified suite: **83 tests** — 55 backend and 28 intelligence.
+Current suite: **84 tests** — 56 backend and 28 intelligence. Last independently verified full run: 77 tests at commit `12d5707`; full rerun on current main is pending, so 84 is the suite size, not yet a verified pass count.
 
 ## Repository structure
 
